@@ -23,9 +23,24 @@ const damp = (dt, k) => 1 - Math.exp(-dt * k);
 
 // ---------------------------------------------------------------------------------------------
 // Bridge to the macOS app
+// macOS: WKWebView message handler.  Windows: Electron preload bridge.
 const native = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.deskcat;
+const electron = window.deskcatNative;
 const posts = [];
-function post(msg) { if (native) native.postMessage(msg); else { posts.push(msg); if (posts.length > 400) posts.shift(); } }
+function post(msg) {
+  if (native) native.postMessage(msg);
+  else if (electron) electron.post(msg);
+  else { posts.push(msg); if (posts.length > 400) posts.shift(); }
+}
+
+// Mouse buttons: macOS polls them globally; on Windows they come from DOM events on the cat
+// (the window only receives clicks while the cursor is on the cat). A press is latched so a
+// very quick click between two frames is never missed.
+let domButtons = 0, domLatch = 0;
+const btnBit = (e) => (e.button === 0 ? 1 : e.button === 2 ? 2 : 0);
+window.addEventListener('mousedown', (e) => { domButtons |= btnBit(e); domLatch |= btnBit(e); });
+window.addEventListener('mouseup', (e) => { domButtons &= ~btnBit(e); });
+window.addEventListener('blur', () => { domButtons = 0; });
 
 export const settings = {
   scale: 1, follow: true, activity: 0.5, coat: 'ginger', name: 'Mochi',
@@ -466,7 +481,8 @@ const brain = {
     if (this.mouseIdle < 0.3) this.mouseActive += dt; else this.mouseActive = 0;
 
     // Buttons (polled from macOS): press on the cat, drag to carry, release, right-click menu
-    const b = input.buttons;
+    const b = input.useDom ? (domButtons | domLatch) : input.buttons;
+    domLatch = 0;
     const leftDown = (b & 1) && !(this.lastButtons & 1);
     const leftUp = !(b & 1) && (this.lastButtons & 1);
     const rightDown = (b & 2) && !(this.lastButtons & 2);
@@ -771,7 +787,7 @@ function frame(now) {
 // ---------------------------------------------------------------------------------------------
 // API used by the macOS app (window.DC)
 window.DC = {
-  input(mx, my, buttons) { input.mx = mx; input.my = my; input.buttons = buttons | 0; input.has = true; },
+  input(mx, my, buttons) { input.mx = mx; input.my = my; input.useDom = buttons < 0; input.buttons = buttons | 0; input.has = true; },
   screens(list) { screens = list; },
   start(x, y) { brain.gx = x; brain.gy = y; lastSentX = null; },
   settings(obj) {
@@ -798,6 +814,10 @@ window.DC = {
   _brain: brain, _posts: posts, _force(state) { brain.enter(state); },
   _cat: () => cat && { lidName: cat.bones.lids && cat.bones.lids.name, lidClosed: cat.lidClosed, tracks: cat.actions.sleep.getClip().tracks.map((t) => t.name).filter((n) => /lid/i.test(n)), pos: cat.bones.lids && cat.bones.lids.position.toArray() },
 };
+
+if (electron && electron.onCall) {
+  electron.onCall((fn, args) => { const f = window.DC[fn]; if (typeof f === 'function') f.apply(window.DC, args || []); });
+}
 
 layout();
 loadModel(defaultModel).catch((e) => post({ t: 'error', text: String(e && e.stack || e) }));

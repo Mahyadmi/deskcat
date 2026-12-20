@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Welcome to DeskCat</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<link rel="stylesheet" href="ui.css">
+<style>
+  body { background: linear-gradient(180deg, var(--accent-soft), var(--bg) 55%); display: flex; flex-direction: column; align-items: center; padding: 34px 36px 28px; gap: 20px; text-align: center; }
+  .hero img { width: 120px; height: 120px; filter: drop-shadow(0 8px 14px rgba(0,0,0,.18)); }
+  h1 { font-size: 28px; }
+  .setup { display: flex; gap: 34px; text-align: left; align-items: flex-start; }
+  .setup label { display: block; font-weight: 600; margin-bottom: 8px; }
+  .tips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; width: 100%; }
+  .tip { padding: 14px 10px; }
+  .tip b { display: block; margin: 8px 0 4px; }
+  .tip .ic { font-size: 24px; width: 46px; height: 46px; line-height: 46px; margin: 0 auto; border-radius: 12px; background: var(--accent-soft); }
+  #done { padding: 10px 60px; font-size: 15px; }
+</style></head>
+<body>
+  <div class="hero"><img src="../assets/icon.png" alt=""></div>
+  <div><h1>Meet your desktop cat</h1><p class="muted" style="font-size:14px">It lives on your screen, follows your cursor, and loves attention.</p></div>
+  <div class="setup">
+    <div><label for="name">Name</label><input type="text" id="name" maxlength="24"></div>
+    <div><label>Fur</label><div class="coats" id="coats"></div></div>
+  </div>
+  <div class="tips">
+    <div class="tip card"><div class="ic">🖱️</div><b>Follows you</b><span class="muted">Watches your cursor and walks after it.</span></div>
+    <div class="tip card"><div class="ic">✋</div><b>Pet it</b><span class="muted">Move the cursor back and forth over it.</span></div>
+    <div class="tip card"><div class="ic">👆</div><b>Click &amp; drag</b><span class="muted">Click to say hi. Drag to carry it.</span></div>
+    <div class="tip card"><div class="ic">🐟</div><b>Treats</b><span class="muted">Tray icon → Give a Treat.</span></div>
+  </div>
+  <button class="primary" id="done">Let's go!</button>
+  <p class="muted">DeskCat lives in the system tray (bottom-right, next to the clock). You may need to click ^ to see it.</p>
+<script src="settings.js"></script>
+</body></html>

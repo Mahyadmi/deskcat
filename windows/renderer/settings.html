@@ -1,0 +1,109 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>DeskCat Settings</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<link rel="stylesheet" href="ui.css">
+<style>
+  body { display: flex; }
+  nav { width: 170px; padding: 18px 10px; display: flex; flex-direction: column; gap: 2px; }
+  nav .brand { display: flex; align-items: center; gap: 10px; padding: 4px 10px 16px; font-weight: 650; font-size: 15px; }
+  nav .brand img { width: 30px; height: 30px; }
+  nav button { text-align: left; border: 0; background: none; padding: 9px 12px; border-radius: 6px; position: relative; }
+  nav button.on { background: var(--card); font-weight: 600; }
+  nav button.on::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 2px; background: var(--accent); }
+  main { flex: 1; padding: 22px 24px 24px 8px; overflow-y: auto; }
+  section { display: none; }
+  section.on { display: block; }
+  .about { text-align: center; padding: 26px 10px; }
+  .about img { width: 96px; height: 96px; }
+  .about a { color: var(--accent); }
+</style></head>
+<body>
+<nav>
+  <div class="brand"><img src="../assets/icon.png" alt="">DeskCat</div>
+  <button data-tab="cat" class="on">Cat</button>
+  <button data-tab="behaviour">Behaviour</button>
+  <button data-tab="sound">Sound</button>
+  <button data-tab="general">General</button>
+  <button data-tab="about">About</button>
+</nav>
+<main>
+  <section id="cat" class="on">
+    <h1>Your cat</h1>
+    <h2>NAME</h2>
+    <div class="card"><div class="row"><div class="label">Name</div><input type="text" id="name" maxlength="24"></div></div>
+    <h2>FUR</h2>
+    <div class="card"><div class="row"><div class="coats" id="coats"></div></div></div>
+    <h2>SIZE</h2>
+    <div class="card"><div class="row"><div class="label">Size on screen</div>
+      <div class="slider">Small <input type="range" id="size" min="0.6" max="1.8" step="0.05"> Large</div></div></div>
+    <h2>3D MODEL</h2>
+    <div class="card">
+      <div class="row"><div class="label">Current model<span class="muted" id="modelName"></span></div>
+        <div><button id="chooseModel">Use your own cat…</button> <button id="resetModel">Built-in cat</button></div></div>
+      <div class="row"><p class="muted">Any rigged 3D cat in .glb format works. Animations named idle, walk, run, jump, sit, sleep, eat, call and attack are used automatically.</p></div>
+    </div>
+  </section>
+
+  <section id="behaviour">
+    <h1>Behaviour</h1>
+    <h2>MOVEMENT</h2>
+    <div class="card">
+      <div class="row"><div class="label">Follow my cursor<span class="muted" id="followHint"></span></div>
+        <label class="switch"><input type="checkbox" id="follow"><span></span></label></div>
+    </div>
+    <h2>PERSONALITY</h2>
+    <div class="card">
+      <div class="row"><div class="label">Energy<span class="muted">Playful cats pounce more and stay awake longer.</span></div>
+        <div class="slider">Lazy <input type="range" id="activity" min="0" max="1" step="0.05"> Playful</div></div>
+    </div>
+    <h2>WINDOWS</h2>
+    <div class="card">
+      <div class="row"><div class="label">Stay on top of windows<span class="muted">Turn off to let your app windows cover the cat.</span></div>
+        <label class="switch"><input type="checkbox" id="alwaysOnTop"><span></span></label></div>
+      <div class="row"><div class="label">Show hearts when petted</div>
+        <label class="switch"><input type="checkbox" id="hearts"><span></span></label></div>
+    </div>
+  </section>
+
+  <section id="sound">
+    <h1>Sound</h1>
+    <h2>SOUNDS</h2>
+    <div class="card">
+      <div class="row"><div class="label">Purr when petted</div><label class="switch"><input type="checkbox" id="purr"><span></span></label></div>
+      <div class="row"><div class="label">Meow when clicked</div><label class="switch"><input type="checkbox" id="meow"><span></span></label></div>
+    </div>
+    <h2>VOLUME</h2>
+    <div class="card">
+      <div class="row"><div class="slider">🔈 <input type="range" id="volume" min="0" max="1" step="0.05"> 🔊</div>
+        <div><button id="testMeow">Play meow</button> <button id="testPurr">Play purr</button></div></div>
+    </div>
+  </section>
+
+  <section id="general">
+    <h1>General</h1>
+    <h2>STARTUP</h2>
+    <div class="card">
+      <div class="row"><div class="label">Open DeskCat when I sign in to Windows</div>
+        <label class="switch"><input type="checkbox" id="openAtLogin"><span></span></label></div>
+    </div>
+    <h2>HELP</h2>
+    <div class="card">
+      <div class="row"><div class="label">Lost the cat?<span class="muted">Moves it back to the bottom-right corner.</span></div><button id="resetPosition">Bring it back</button></div>
+      <div class="row"><div class="label">Welcome screen</div><button id="showWelcome">Show again</button></div>
+      <div class="row"><p class="muted">Pet: move the cursor back and forth over the cat · Click: it meows · Drag: carry it · Wiggle the cursor near it: it pounces · Right-click the cat or the tray icon for the menu.</p></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="about">
+      <img src="../assets/icon.png" alt="">
+      <h1>DeskCat</h1>
+      <p class="muted" id="version"></p>
+      <p style="margin:12px 0 18px">A 3D cat that lives on your desktop.</p>
+      <p class="muted">3D cat model by Vuena, CC0 (public domain)<br>3D engine: three.js (MIT) · App shell: Electron (MIT)<br>Made by Mahyad Mirzabagheri</p>
+      <p style="margin-top:12px"><a href="https://github.com/Mahyadmi/deskcat" target="_blank">github.com/Mahyadmi/deskcat</a> · <a href="https://mahyad.uk" target="_blank">mahyad.uk</a></p>
+    </div>
+  </section>
+</main>
+<script src="settings.js"></script>
+</body></html>

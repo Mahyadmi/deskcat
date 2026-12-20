@@ -1,0 +1,40 @@
+{
+  "name": "deskcat",
+  "productName": "DeskCat",
+  "version": "2.0.0",
+  "description": "A real-time 3D cat that lives on your desktop.",
+  "author": "Mahyad Mirzabagheri",
+  "license": "MIT",
+  "homepage": "https://github.com/Mahyadmi/deskcat",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "engine": "cd ../engine && npm install && node build.mjs && cp dist/index.html ../windows/renderer/cat.html && cp dist/index.html ../Resources/web/index.html",
+    "dist": "electron-builder --win --x64 && electron-builder --win --arm64"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "uk.mahyad.deskcat",
+    "productName": "DeskCat",
+    "copyright": "© 2026 Mahyad Mirzabagheri",
+    "files": ["main.js", "preload-*.js", "renderer/**", "assets/**"],
+    "directories": { "output": "dist" },
+    "win": {
+      "target": ["nsis"],
+      "icon": "assets/icon.ico",
+      "artifactName": "DeskCat-Setup-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "DeskCat",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

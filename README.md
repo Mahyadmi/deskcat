@@ -1,8 +1,8 @@
 # DeskCat 🐾
 
-![macOS 13+](https://img.shields.io/badge/macOS-13%2B-black?logo=apple) ![Swift](https://img.shields.io/badge/Swift-5-orange?logo=swift) ![three.js](https://img.shields.io/badge/three.js-3D-blue) ![License: MIT](https://img.shields.io/badge/License-MIT-green)
+![macOS 13+](https://img.shields.io/badge/macOS-13%2B-black?logo=apple) ![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows) ![Swift](https://img.shields.io/badge/Swift-5-orange?logo=swift) ![three.js](https://img.shields.io/badge/three.js-3D-blue) ![License: MIT](https://img.shields.io/badge/License-MIT-green)
 
-A real-time **3D cat** that lives on your Mac desktop. It watches your cursor, follows you around, purrs when you pet it, pounces, naps, and eats the treats you give it.
+A real-time **3D cat** that lives on your desktop, on **macOS and Windows**. It watches your cursor, follows you around, purrs when you pet it, pounces, naps, and eats the treats you give it.
 
 ![DeskCat](Resources/showcase.png)
 
@@ -34,6 +34,8 @@ A real-time **3D cat** that lives on your Mac desktop. It watches your cursor, f
 
 ## Build
 
+### macOS
+
 Needs macOS 13 or later and Xcode or the Command Line Tools (`xcode-select --install`).
 
 ```bash
@@ -42,24 +44,39 @@ cd deskcat
 ./build.sh --install    # builds, copies to /Applications and opens it
 ```
 
+### Windows
+
+Needs Windows 10 or 11 and [Node.js](https://nodejs.org).
+
+```bash
+cd deskcat/windows
+npm install
+npm start                                     # run it
+npx electron-builder --win portable --x64     # build a single DeskCat .exe
+```
+
+The Windows app lives in the system tray (next to the clock). Right-click the cat or the tray icon for the menu.
+
 ## How it works
 
 | Part | Where | What it does |
 |---|---|---|
 | App shell | `Sources/` (Swift, AppKit + SwiftUI) | Transparent window that follows the cat, menu bar, settings and welcome windows, treat, sounds, login item |
 | 3D engine | `engine/src/engine.js` (three.js) | Renders the cat, blends animations, aims the head at the cursor, runs the cat's brain (state machine), hit-testing, hearts and Zzz |
-| Bridge | `CatWindow.swift` ↔ `window.DC` | Swift sends the mouse position 60 times a second; the engine replies with where the cat is and whether the cursor is on it |
+| Windows shell | `windows/` (Electron) | Same features as the Mac app: transparent click-through window, tray menu, settings and welcome windows, treat, purr and meow (Web Audio) |
+| Bridge | `CatWindow.swift` / `windows/preload-cat.js` ↔ `window.DC` | The app sends the mouse position 60 times a second; the engine replies with where the cat is and whether the cursor is on it |
 
 The engine is bundled into a single file (`Resources/web/index.html`). To rebuild it after changing `engine.js`:
 
 ```bash
-cd engine && npm install && npm run build
+cd engine && npm install && npm run build && cp dist/index.html ../windows/renderer/cat.html
 ```
 
 ## Credits
 
 - 3D cat model and animations: **Vuena**, [free-low-poly-animals-cc0](https://github.com/Vuena/free-low-poly-animals-cc0), CC0 (public domain)
 - 3D engine: [three.js](https://threejs.org), MIT licence
+- Windows app shell: [Electron](https://www.electronjs.org), MIT licence
 - App: Mahyad Mirzabagheri, [mahyad.uk](https://mahyad.uk)
 
 Code is MIT licensed. See [LICENSE](LICENSE).
