@@ -15,7 +15,8 @@ A real-time **3D cat** that lives on your desktop, on **macOS and Windows**. It 
 | 🪟 Windows, portable (no install) | [DeskCat-Windows-Portable-x64.exe](https://github.com/Mahyadmi/deskcat/releases/latest/download/DeskCat-Windows-Portable-x64.exe) |
 | Windows on ARM | [Setup](https://github.com/Mahyadmi/deskcat/releases/latest/download/DeskCat-Windows-Setup-arm64.exe) · [Portable](https://github.com/Mahyadmi/deskcat/releases/latest/download/DeskCat-Windows-Portable-arm64.exe) |
 
-**Mac:** open the .dmg and drag **DeskCat** into **Applications**. The first time, right-click DeskCat in Applications and choose **Open**, because the app isn't notarised by Apple yet.
+**Mac:** open the .dmg and drag **DeskCat** into **Applications**. The app isn't notarised by Apple yet, so the first time you open it macOS says *"DeskCat" Not Opened*. Click **Done**, then go to **System Settings → Privacy & Security**, scroll down, and click **Open Anyway** next to *"DeskCat" was blocked*. You only need to do this once. Or run this in Terminal:
+`xattr -dr com.apple.quarantine /Applications/DeskCat.app`
 **Windows:** run the installer. If you see *"Windows protected your PC"*, click **More info → Run anyway**.
 
 All releases: [Releases page](https://github.com/Mahyadmi/deskcat/releases)

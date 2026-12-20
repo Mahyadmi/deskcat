@@ -76,6 +76,6 @@ jobs:
             | 🪟 Windows, no install needed | DeskCat-Windows-Portable-x64.exe |
             | Windows on ARM (Parallels on Mac, Snapdragon laptops) | the `-arm64` files |
 
-            **Mac:** open the .dmg and drag DeskCat into Applications. The first time, right-click DeskCat in Applications and choose **Open** (the app isn't notarised by Apple yet).
+            **Mac:** open the .dmg and drag DeskCat into Applications. The first time, macOS says *"DeskCat" Not Opened* (the app isn't notarised by Apple yet). Click **Done**, open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. You only need to do this once. Or run `xattr -dr com.apple.quarantine /Applications/DeskCat.app` in Terminal.
 
             **Windows:** run the installer. If you see "Windows protected your PC", click **More info → Run anyway**.
