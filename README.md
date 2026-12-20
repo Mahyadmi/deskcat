@@ -6,6 +6,20 @@ A real-time **3D cat** that lives on your desktop, on **macOS and Windows**. It 
 
 ![DeskCat](Resources/showcase.png)
 
+## Download
+
+| Platform | Download |
+|---|---|
+| 🍎 **macOS 13+** (Apple Silicon & Intel) | [**DeskCat-mac.dmg**](https://github.com/Mahyadmi/deskcat/releases/latest/download/DeskCat-mac.dmg) |
+| 🪟 **Windows 10 / 11**, installer | [**DeskCat-Windows-Setup-x64.exe**](https://github.com/Mahyadmi/deskcat/releases/latest/download/DeskCat-Windows-Setup-x64.exe) |
+| 🪟 Windows, portable (no install) | [DeskCat-Windows-Portable-x64.exe](https://github.com/Mahyadmi/deskcat/releases/latest/download/DeskCat-Windows-Portable-x64.exe) |
+| Windows on ARM | [Setup](https://github.com/Mahyadmi/deskcat/releases/latest/download/DeskCat-Windows-Setup-arm64.exe) · [Portable](https://github.com/Mahyadmi/deskcat/releases/latest/download/DeskCat-Windows-Portable-arm64.exe) |
+
+**Mac:** open the .dmg and drag **DeskCat** into **Applications**. The first time, right-click DeskCat in Applications and choose **Open**, because the app isn't notarised by Apple yet.
+**Windows:** run the installer. If you see *"Windows protected your PC"*, click **More info → Run anyway**.
+
+All releases: [Releases page](https://github.com/Mahyadmi/deskcat/releases)
+
 ## Features
 
 **The cat**
@@ -42,6 +56,7 @@ Needs macOS 13 or later and Xcode or the Command Line Tools (`xcode-select --ins
 git clone https://github.com/Mahyadmi/deskcat.git
 cd deskcat
 ./build.sh --install    # builds, copies to /Applications and opens it
+./build.sh --dmg        # or: make a drag-to-install DeskCat-mac.dmg
 ```
 
 ### Windows
@@ -56,6 +71,10 @@ npx electron-builder --win portable --x64     # build a single DeskCat .exe
 ```
 
 The Windows app lives in the system tray (next to the clock). Right-click the cat or the tray icon for the menu.
+
+## Releases
+
+Pushing a version tag (for example `git tag v2.0.1 && git push --tags`) makes GitHub Actions build the Mac .dmg on macOS and the Windows installers on Windows, then publish them on the Releases page. See [.github/workflows/release.yml](.github/workflows/release.yml).
 
 ## How it works
 

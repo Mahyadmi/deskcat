@@ -1,0 +1,75 @@
+name: Build & Release
+
+# Push a tag like v2.0.1 to build the Mac and Windows apps and publish them on the Releases page.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mac:
+    name: macOS (.dmg)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build universal app and disk image
+        run: |
+          chmod +x build.sh
+          ./build.sh --dmg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac
+          path: build/DeskCat-mac.dmg
+
+  windows:
+    name: Windows (installer + portable)
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: windows
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        run: npm install
+      - name: Build x64
+        run: npx electron-builder --win nsis portable --x64 --publish never -c.nsis.artifactName="DeskCat-Windows-Setup-x64.exe" -c.portable.artifactName="DeskCat-Windows-Portable-x64.exe"
+      - name: Build ARM64
+        run: npx electron-builder --win nsis portable --arm64 --publish never -c.nsis.artifactName="DeskCat-Windows-Setup-arm64.exe" -c.portable.artifactName="DeskCat-Windows-Portable-arm64.exe"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: windows/dist/DeskCat-Windows-*.exe
+
+  release:
+    name: Publish release
+    needs: [mac, windows]
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: DeskCat ${{ github.ref_name }}
+          files: out/*
+          body: |
+            ## Download
+
+            | | |
+            |---|---|
+            | 🍎 **Mac** (macOS 13+, Apple Silicon & Intel) | **DeskCat-mac.dmg** |
+            | 🪟 **Windows 10/11** installer | **DeskCat-Windows-Setup-x64.exe** |
+            | 🪟 Windows, no install needed | DeskCat-Windows-Portable-x64.exe |
+            | Windows on ARM (Parallels on Mac, Snapdragon laptops) | the `-arm64` files |
+
+            **Mac:** open the .dmg and drag DeskCat into Applications. The first time, right-click DeskCat in Applications and choose **Open** (the app isn't notarised by Apple yet).
+
+            **Windows:** run the installer. If you see "Windows protected your PC", click **More info → Run anyway**.
