@@ -1,9 +1,11 @@
 name: Build & Release
 
-# Push a tag like v2.0.1 to build the Mac and Windows apps and publish them on the Releases page.
+# Publish a release (or push a tag like v2.0.1) to build the Mac and Windows apps and publish them on the Releases page.
 on:
   push:
     tags: ['v*']
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
