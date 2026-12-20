@@ -10,7 +10,7 @@
   "scripts": {
     "start": "electron .",
     "engine": "cd ../engine && npm install && node build.mjs && cp dist/index.html ../windows/renderer/cat.html && cp dist/index.html ../Resources/web/index.html",
-    "dist": "electron-builder --win --x64 && electron-builder --win --arm64"
+    "dist": "electron-builder --win --x64 --arm64 --publish never"
   },
   "devDependencies": {
     "electron": "^45.8.2",
@@ -19,13 +19,22 @@
   "build": {
     "appId": "uk.mahyad.deskcat",
     "productName": "DeskCat",
-    "copyright": "© 2026 Mahyad Mirzabagheri",
-    "files": ["main.js", "preload-*.js", "renderer/**", "assets/**"],
-    "directories": { "output": "dist" },
+    "copyright": "\u00a9 2026 Mahyad Mirzabagheri",
+    "files": [
+      "main.js",
+      "preload-*.js",
+      "renderer/**",
+      "assets/**"
+    ],
+    "directories": {
+      "output": "dist"
+    },
     "win": {
-      "target": ["nsis"],
-      "icon": "assets/icon.ico",
-      "artifactName": "DeskCat-Setup-${version}-${arch}.${ext}"
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "assets/icon.ico"
     },
     "nsis": {
       "oneClick": true,
@@ -34,7 +43,11 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "shortcutName": "DeskCat",
-      "deleteAppDataOnUninstall": false
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "DeskCat-Windows-Setup-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "DeskCat-Windows-Portable-${arch}.${ext}"
     }
   }
 }

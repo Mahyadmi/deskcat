@@ -5,6 +5,10 @@ on:
   release:
     types: [published]
   workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing release tag to (re)build, e.g. v2.0.0'
+        required: true
 
 permissions:
   contents: write
@@ -38,9 +42,9 @@ jobs:
       - name: Install
         run: npm install
       - name: Build x64
-        run: npx electron-builder --win nsis portable --x64 --publish never -c.nsis.artifactName="DeskCat-Windows-Setup-x64.exe" -c.portable.artifactName="DeskCat-Windows-Portable-x64.exe"
+        run: npx electron-builder --win --x64 --publish never
       - name: Build ARM64
-        run: npx electron-builder --win nsis portable --arm64 --publish never -c.nsis.artifactName="DeskCat-Windows-Setup-arm64.exe" -c.portable.artifactName="DeskCat-Windows-Portable-arm64.exe"
+        run: npx electron-builder --win --arm64 --publish never
       - uses: actions/upload-artifact@v4
         with:
           name: windows
@@ -49,7 +53,7 @@ jobs:
   release:
     name: Publish release
     needs: [mac, windows]
-    if: github.event_name == 'release'
+    if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -58,7 +62,9 @@ jobs:
           merge-multiple: true
       - uses: softprops/action-gh-release@v2
         with:
-          name: DeskCat ${{ github.ref_name }}
+          tag_name: ${{ github.event.release.tag_name || inputs.tag }}
+          name: DeskCat ${{ github.event.release.tag_name || inputs.tag }}
+          overwrite_files: true
           files: out/*
           body: |
             ## Download
