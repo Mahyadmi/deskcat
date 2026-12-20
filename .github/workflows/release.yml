@@ -1,9 +1,7 @@
 name: Build & Release
 
-# Publish a release (or push a tag like v2.0.1) to build the Mac and Windows apps and publish them on the Releases page.
+# Publish a release on GitHub (Releases → Draft a new release) to build the Mac and Windows apps and publish them on the Releases page.
 on:
-  push:
-    tags: ['v*']
   release:
     types: [published]
   workflow_dispatch:
@@ -51,7 +49,7 @@ jobs:
   release:
     name: Publish release
     needs: [mac, windows]
-    if: startsWith(github.ref, 'refs/tags/')
+    if: github.event_name == 'release'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4

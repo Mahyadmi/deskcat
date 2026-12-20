@@ -74,7 +74,7 @@ The Windows app lives in the system tray (next to the clock). Right-click the ca
 
 ## Releases
 
-Pushing a version tag (for example `git tag v2.0.1 && git push --tags`) makes GitHub Actions build the Mac .dmg on macOS and the Windows installers on Windows, then publish them on the Releases page. See [.github/workflows/release.yml](.github/workflows/release.yml).
+Publishing a release on GitHub (**Releases → Draft a new release**, with a new tag such as `v2.0.1`) makes GitHub Actions build the Mac .dmg on macOS and the Windows installers on Windows, then publish them on the Releases page. See [.github/workflows/release.yml](.github/workflows/release.yml).
 
 ## How it works
 
